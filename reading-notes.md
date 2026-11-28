@@ -21,5 +21,5 @@
 - Why the redirect check matters: If the check is missing or broken, an attacker can trick a victim into a login that sends the victim's code somewhere the attacker controls.
 - Bad checks the article warns about: Checking only the domain, allowing subdomains, sub-paths or wildcards, and partial path matching.
 - How an allowed page can still leak the code: Through redirect chaining when it forwards users to an attacker-controlled URL in a query parameter. Through referrer header leakage by allowing the loading of third party resources. Through client-side injection where malicious scripts can read the URL query and exfiltrate the authorization code or token.
-- The fix: There are multiple fixes including enforcing exact string matching per client allowlist and not using wildcards or partial matching, removing or fixing open redirects and pages with user-controlled content on any allowed domain.
+- The fix: There are multiple fixes including enforcing exact string matching per-client allowlist and not using wildcards or partial matching, removing or fixing open redirects and pages with user-controlled content on any allowed domain.
 - Other fixes (other attacks): Generating and validating unique state parameters and not accepting raw Access Tokens from user controlled parameters, and verifying the token's `client_id` matches the specific application.
