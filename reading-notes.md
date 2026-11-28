@@ -16,3 +16,9 @@
 - What could go wrong for the victim: The victim then ends up connected to the attacker's account. If the victim saves a card, files or private info and it lands in the attacker's account where the attacker can see it then the attacker can then use that info for their own doing.
 - How `state` stops it: It ties the callback to the login that started it, so a code that shows up in a different browser fails. The app will make a random state which is saved in the user's session. When it is sent back it checks to make sure it matches the victim's session. The attacker's link carries the attacker's state, so it fails to match the victim's session.
 
+## Redirect_URI Attacks
+
+- Why the redirect check matters: If the check is missing or broken, an attacker can trick a victim into a login that sends the victim's code somewhere the attacker controls.
+- Bad checks the articles warns about: Checking only the domain, allowing subdomains, sub-paths or wildcards, and partial path matching.
+- How an allowed page can still leak the code: Through redirect chaining when it forwards users to an attacker-controlled URL in a query parameter. Through referrer header leakage by allowing the loading of third party resources. Through client-side injection where malicious scripts can read the URL query and filtrate the authorization code or token.
+- The fix: There are multiple fixes including generating and validating unique state parameters, enforcing exact string matching per client allowlist and not using wildcards or partial matching, not accepting raw Access Tokens from user controlled parameters, and verifying the token's `client_id` matches the specific application.
