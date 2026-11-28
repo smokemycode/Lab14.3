@@ -13,6 +13,6 @@
 - How the attacker does it (steps): 
     1. The attacker starts a login on their own browser and gets a code tied to their own account.
     2. Then they trick the victim's browser into finishing the login with that code.
-- What could go wrong for the victim: The victim then ends up connected to the attacker's account.
-- How `state` stops it: It ties the callback to the login that started it, so a code that shows up in a different browser fails.
+- What could go wrong for the victim: The victim then ends up connected to the attacker's account. If the victim saves a card, files or private info and it lands in the attacker's account where the attacker can see it then the attacker can then use that info for their own doing.
+- How `state` stops it: It ties the callback to the login that started it, so a code that shows up in a different browser fails. The app will make a random state which is saved in the user's session. When it is sent back it checks to make sure it matches the victim's session. The attacker's link carries the attacker's state, so it fails to match the victim's session.
 
